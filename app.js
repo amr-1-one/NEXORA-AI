@@ -226,20 +226,23 @@ function updateProfile() {
   const avatarEl = document.getElementById("profileAvatar");
   const accountSection = document.getElementById("settingsAccount");
 
+  const settingsAuthOpen = document.getElementById("settingsAuthOpen");
+  accountSection?.classList.remove("hidden");
+
   if (currentUser) {
-    accountSection?.classList.remove("hidden");
     nameEl.textContent = preferences.name || currentUser.user_metadata?.name || currentUser.email.split("@")[0];
     emailEl.textContent = currentUser.email;
     avatarEl.textContent = (preferences.name || currentUser.email || "N").charAt(0).toUpperCase();
     authOpen.classList.add("hidden");
+    settingsAuthOpen?.classList.add("hidden");
     logoutBtn.classList.remove("hidden");
   } else {
-    accountSection?.classList.add("hidden");
     const locale = NEXORA_LOCALES[preferences.language] || NEXORA_LOCALES.ar;
     nameEl.textContent = locale.guest;
     emailEl.textContent = locale.guestInfo;
     avatarEl.textContent = "N";
     authOpen.classList.remove("hidden");
+    settingsAuthOpen?.classList.remove("hidden");
     logoutBtn.classList.add("hidden");
   }
 }
@@ -1869,6 +1872,7 @@ googleLoginBtn.addEventListener("click", async () => {
 });
 
 authOpen.addEventListener("click", () => openAuthModal("login"));
+document.getElementById("settingsAuthOpen")?.addEventListener("click", () => openAuthModal("login"));
 document.getElementById("authClose").addEventListener("click", closeAuthModal);
 
 authModal.addEventListener("click", event => {
