@@ -1,9 +1,9 @@
-const CACHE_NAME = "nexora-shell-v22";
+const CACHE_NAME = "nexora-shell-v23";
 const APP_ROOT = new URL("./", self.registration.scope);
 const APP_FILES = [
   "./",
   "./index.html",
-  "./app.js",
+  "./app.js?v=settings-profile-fix-1",
   "./style.css",
   "./manifest.json",
   "./favicon.svg",

@@ -209,6 +209,7 @@ async function savePreferences(event) {
 }
 
 function openSettings() {
+  updateProfile();
   document.getElementById("settingsName").value = preferences.name || currentUser?.user_metadata?.name || "";
   document.getElementById("settingsLanguage").value = preferences.language;
   document.getElementById("settingsTheme").value = preferences.theme;

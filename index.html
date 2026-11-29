@@ -132,7 +132,7 @@
     <section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
       <button class="modal-close" id="settingsClose" type="button" aria-label="إغلاق">×</button>
       <div class="settings-heading"><div class="modal-brand">⚙</div><div><h2 id="settingsTitle">إعدادات NEXORA</h2><p class="modal-subtitle">خصص تجربتك واحفظ تفضيلاتك.</p></div></div>
-      <section class="settings-account hidden" id="settingsAccount" aria-label="الحساب">
+      <section class="settings-account" id="settingsAccount" aria-label="الحساب">
         <div class="settings-account-heading">الحساب</div>
         <div class="profile">
           <div class="avatar" id="profileAvatar">N</div>
@@ -179,7 +179,7 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=settings-profile-fix-1"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
