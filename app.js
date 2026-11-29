@@ -551,6 +551,71 @@ async function deleteConversation(chatId) {
   renderHistory();
 }
 
+function conversationToMarkdown(chat) {
+ const isEnglish = preferences.language !== "ar";
+ const title = String(chat?.title || (isEnglish ? "New conversation" : "محادثة جديدة")).trim();
+ const updated = chat?.updatedAt ? new Date(chat.updatedAt).toLocaleString(isEnglish ? "en" : "ar") : "";
+ const lines = ["# " + title, updated ? "_" + updated + "_" : "", ""];
+ (Array.isArray(chat?.messages) ? chat.messages : []).forEach(message => {
+  const body = String(message?.displayText || message?.text || "").trim();
+  if (!body) return;
+  const speaker = message.role === "assistant" ? "NEXORA AI" : (isEnglish ? "You" : "أنت");
+  lines.push("## " + speaker, "", body, "");
+ });
+ return lines.join("\n").trim() + "\n";
+}
+
+function downloadConversation(chat) {
+ const markdown = conversationToMarkdown(chat);
+ const safeTitle = String(chat?.title || "NEXORA-chat")
+  .replace(/[\\/:*?"<>|]+/g, "-").replace(/\s+/g, "-").slice(0, 60) || "NEXORA-chat";
+ const blob = new Blob(["\uFEFF", markdown], { type: "text/markdown;charset=utf-8" });
+ const url = URL.createObjectURL(blob);
+ const link = document.createElement("a");
+ link.href = url;
+ link.download = safeTitle + ".md";
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
+ setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function shareConversation(chat) {
+ const markdown = conversationToMarkdown(chat);
+ const title = String(chat?.title || "NEXORA AI");
+ if (navigator.share) {
+  try {
+   await navigator.share({ title, text: markdown });
+   return;
+  } catch (error) {
+   if (error?.name === "AbortError") return;
+  }
+ }
+ try {
+  if (navigator.clipboard && window.isSecureContext) {
+   await navigator.clipboard.writeText(markdown);
+  } else {
+   const helper = document.createElement("textarea");
+   helper.value = markdown;
+   helper.style.position = "fixed";
+   helper.style.opacity = "0";
+   document.body.appendChild(helper);
+   helper.select();
+   const copied = document.execCommand("copy");
+   helper.remove();
+   if (!copied) throw new Error("Copy failed");
+  }
+  alert(preferences.language === "en"
+   ? "Conversation copied. You can now paste and share it."
+   : "تم نسخ المحادثة. يمكنك الآن لصقها ومشاركتها.");
+ } catch {
+  downloadConversation(chat);
+  alert(preferences.language === "en"
+   ? "Sharing is unavailable here, so the conversation was downloaded as a Markdown file."
+   : "المشاركة غير متاحة هنا، لذلك تم تنزيل المحادثة كملف Markdown.");
+ }
+}
+
 function renderHistory(){
  historyEl.innerHTML="";
  renderFolderFilters();
@@ -627,6 +692,8 @@ function renderHistory(){
    action(pinned.has(chat.id)?"📌":"☆",preferences.language==="en"?(pinned.has(chat.id)?"Unpin":"Pin"):(pinned.has(chat.id)?"إلغاء التثبيت":"تثبيت"),()=>togglePinnedConversation(chat.id)),
    action("✎",preferences.language==="en"?"Rename":"إعادة التسمية",()=>renameConversation(chat.id)),
    action("📁",preferences.language==="en"?"Move to folder":"نقل إلى مجلد",()=>moveConversationToFolder(chat.id)),
+   action("⬇",preferences.language==="en"?"Export as Markdown":"تصدير كملف Markdown",()=>downloadConversation(chat)),
+   action("↗",preferences.language==="en"?"Share conversation":"مشاركة المحادثة",()=>shareConversation(chat)),
    action("⌫",preferences.language==="en"?"Delete conversation":"حذف المحادثة",()=>deleteConversation(chat.id),"history-action history-delete")
   );
   menuWrap.append(menuButton,actions);
