@@ -681,6 +681,29 @@ textarea::placeholder {
   background:white; border:1px solid #eeeaf8; border-radius:22px;
   padding:28px; box-shadow:0 25px 80px #17132b22;
 }
+
+.settings-account {
+  margin: 0 0 18px;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--purple-light);
+}
+.settings-account-heading {
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text);
+}
+.settings-account .profile { padding: 4px 0 8px; min-width: 0; }
+.settings-account-details { display:flex; flex-direction:column; min-width:0; gap:3px; }
+.settings-account-details b, .settings-account-details small {
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.settings-account-details b { font-size:13px; color:var(--text); }
+.settings-account-details small { font-size:11px; color:var(--muted); }
+.settings-account .logout-btn { margin-top:8px; cursor:pointer; }
+
 .settings-heading { display:flex; align-items:center; gap:13px; margin-bottom:18px; }
 .settings-heading h2 { margin:0 0 3px; font-size:20px; }
 .settings-heading .modal-subtitle { margin:0; }
