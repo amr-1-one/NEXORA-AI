@@ -569,7 +569,7 @@ function downloadConversation(chat) {
  const markdown = conversationToMarkdown(chat);
  const safeTitle = String(chat?.title || "NEXORA-chat")
   .replace(/[\\/:*?"<>|]+/g, "-").replace(/\s+/g, "-").slice(0, 60) || "NEXORA-chat";
- const blob = new Blob(["\\uFEFF", markdown], { type: "text/markdown;charset=utf-8" });
+ const blob = new Blob(["\uFEFF", markdown], { type: "text/markdown;charset=utf-8" });
  const url = URL.createObjectURL(blob);
  const link = document.createElement("a");
  link.href = url;
