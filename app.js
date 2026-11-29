@@ -1873,7 +1873,10 @@ googleLoginBtn.addEventListener("click", async () => {
 });
 
 authOpen.addEventListener("click", () => openAuthModal("login"));
-document.getElementById("settingsAuthOpen")?.addEventListener("click", () => openAuthModal("login"));
+document.getElementById("settingsAuthOpen")?.addEventListener("click", () => {
+  document.getElementById("settingsModal").classList.add("hidden");
+  openAuthModal("login");
+});
 document.getElementById("authClose").addEventListener("click", closeAuthModal);
 
 authModal.addEventListener("click", event => {
