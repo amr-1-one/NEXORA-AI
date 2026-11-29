@@ -224,14 +224,17 @@ function updateProfile() {
   const nameEl = document.getElementById("profileName");
   const emailEl = document.getElementById("profileEmail");
   const avatarEl = document.getElementById("profileAvatar");
+  const accountSection = document.getElementById("settingsAccount");
 
   if (currentUser) {
+    accountSection?.classList.remove("hidden");
     nameEl.textContent = preferences.name || currentUser.user_metadata?.name || currentUser.email.split("@")[0];
     emailEl.textContent = currentUser.email;
     avatarEl.textContent = (preferences.name || currentUser.email || "N").charAt(0).toUpperCase();
     authOpen.classList.add("hidden");
     logoutBtn.classList.remove("hidden");
   } else {
+    accountSection?.classList.add("hidden");
     const locale = NEXORA_LOCALES[preferences.language] || NEXORA_LOCALES.ar;
     nameEl.textContent = locale.guest;
     emailEl.textContent = locale.guestInfo;
